@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  /* Canvas & surfaces — cool clinical white, never warm cream */
+  --color-canvas: #f4f7f8;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+
+  /* Ink */
+  --color-ink: #0f1f27;
+  --color-ink-muted: #5c6b74;
+  --color-ink-faint: #90a0a8;
+
+  /* Primary — clinical teal */
+  --color-primary: #0f6e71;
+  --color-primary-deep: #0a4f52;
+  --color-primary-tint: #e3f1f0;
+
+  /* Accents */
+  --color-urgent: #e4572e;
+  --color-urgent-tint: #fdece5;
+  --color-success: #2f9e68;
+  --color-success-tint: #e6f5ec;
+  --color-info: #2e86ab;
+  --color-info-tint: #e7f2f7;
+  --color-warn: #c98a1f;
+  --color-warn-tint: #faf0dd;
+
+  /* Lines */
+  --color-line: #dde4e6;
+  --color-line-soft: #eaeff0;
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-primary: var(--color-primary);
+  --color-primary-deep: var(--color-primary-deep);
+  --color-primary-tint: var(--color-primary-tint);
+  --color-urgent: var(--color-urgent);
+  --color-urgent-tint: var(--color-urgent-tint);
+  --color-success: var(--color-success);
+  --color-success-tint: var(--color-success-tint);
+  --color-info: var(--color-info);
+  --color-info-tint: var(--color-info-tint);
+  --color-warn: var(--color-warn);
+  --color-warn-tint: var(--color-warn-tint);
+  --color-line: var(--color-line);
+  --color-line-soft: var(--color-line-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-mono, code, kbd {
+  font-family: var(--font-mono);
+}
+
+/* Scrollbar — quiet, clinical */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-faint); }
+
+/* Focus ring — accessible, visible */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@keyframes pulse-line {
+  0% { stroke-dashoffset: 240; }
+  100% { stroke-dashoffset: 0; }
+}
+.vitals-trace {
+  animation: pulse-line 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitals-trace { animation: none; }
+  * { transition: none !important; animation-duration: 0.001ms !important; }
+}
